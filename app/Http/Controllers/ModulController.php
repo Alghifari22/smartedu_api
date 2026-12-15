@@ -15,7 +15,7 @@ class ModulController extends Controller
      */
     public function index()
     {
-        return response()->json(Modul::latest()->get());
+        return response()->json(Modul::with('mata_pelajaran')->latest()->get());
     }
 
     /**
@@ -38,7 +38,7 @@ class ModulController extends Controller
      */
     public function show($id)
     {
-        return response()->json($this->findModul($id));
+        return response()->json($this->findModul($id)->load('mata_pelajaran'));
     }
 
     /**
